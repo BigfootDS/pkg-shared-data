@@ -1,17 +1,23 @@
 {
   "version": 1,
   "skills": {
+    "alex-writing-style": {
+      "source": "alexstormwood/agentic-skills",
+      "sourceType": "github",
+      "skillPath": "alex-writing-style/SKILL.md",
+      "computedHash": "f8eb84919c79c8729e51031205a8a0774af459662c0aede4e0ffc56c6a09a0b8"
+    },
     "conventional-commit-summary": {
-      "source": "AlexStormwood/agentic-skills",
+      "source": "alexstormwood/agentic-skills",
       "sourceType": "github",
       "skillPath": "conventional-commit-summary/SKILL.md",
-      "computedHash": "d998cbae5abc7e62c9b5c83c91440e8e02be35b90e4417097bec003a425aab62"
+      "computedHash": "3591c61fe18794f0eaacf1996282e39eafd9781c5897ccb5cedefff391c722ab"
     },
     "jsdoc-code-comments": {
-      "source": "AlexStormwood/agentic-skills",
+      "source": "alexstormwood/agentic-skills",
       "sourceType": "github",
       "skillPath": "jsdoc-code-comments/SKILL.md",
-      "computedHash": "a52898b06343d808c76cd92e028dbbafa0dc7e02d2a670ed0494591565137397"
+      "computedHash": "b7fabf0b186fa2b6ffc1002a38d06700b0a43f16ba224b950ba0c5c9442371de"
     }
   }
 }
