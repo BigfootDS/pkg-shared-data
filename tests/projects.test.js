@@ -22,6 +22,7 @@ const expectedProjectIds = [
 	"game-arborsculptura",
 	"game-fidgettoys",
 	"game-godmaker",
+	"game-ppdx",
 	"game-thebestestbeehive",
 	"game-yumchoochoo",
 	"pkg-bigfoot-fetcher",
@@ -38,6 +39,7 @@ describe("Project definition exports", () => {
 	test("root and deep imports expose the same project definition data", () => {
 		assert.equal(bdsSharedData.PROJECT_IDS.MS_AUTH, "ms-auth");
 		assert.equal(projectData.PROJECT_IDS.MS_AUTH, "ms-auth");
+		assert.equal(projectData.PROJECT_IDS.GAME_PPDX, "game-ppdx");
 		assert.equal(bdsSharedData.PROJECT_DEFINITIONS, projectData.PROJECT_DEFINITIONS);
 		assert.equal(
 			bdsSharedData.PROJECT_DEFINITIONS_BY_ID["game-thebestestbeehive"].displayName,
@@ -70,6 +72,11 @@ describe("Project definition exports", () => {
 			id: "web-bigfootds-wiki",
 			displayName: "web-bigfootds-wiki",
 			kind: "docs"
+		});
+		assert.deepEqual(projectData.getProjectDefinition(projectData.PROJECT_IDS.GAME_PPDX), {
+			id: "game-ppdx",
+			displayName: "Planet Protector Deluxe",
+			kind: "game"
 		});
 	});
 
