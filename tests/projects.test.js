@@ -20,7 +20,7 @@ const expectedProjectIds = [
 	"web-bigfootds-support",
 	"web-bigfootds-wiki",
 	"game-arborsculptura",
-	"game-bewaretheguardbot",
+	"game-bewareofguardbot",
 	"game-fidgettoys",
 	"game-godmaker",
 	"game-ppdx",
@@ -57,13 +57,13 @@ describe("Project definition exports", () => {
 
 	test("Guard Bot is registered consistently through public exports and canonical-ID lookups", () => {
 		const expectedDefinition = {
-			id: "game-bewaretheguardbot",
+			id: "game-bewareofguardbot",
 			displayName: "BEWARE OF GUARD BOT",
 			kind: "game"
 		};
 
 		for (const exportedData of [bdsSharedData, projectData]) {
-			assert.equal(exportedData.PROJECT_IDS.GAME_BEWARETHEGUARDBOT, expectedDefinition.id);
+			assert.equal(exportedData.PROJECT_IDS.GAME_BEWAREOFGUARDBOT, expectedDefinition.id);
 			assert.equal(exportedData.isKnownProjectId(expectedDefinition.id), true);
 			assert.deepEqual(exportedData.getProjectDefinition(expectedDefinition.id), expectedDefinition);
 			assert.equal(
@@ -71,7 +71,12 @@ describe("Project definition exports", () => {
 				exportedData.PROJECT_DEFINITIONS_BY_ID[expectedDefinition.id]
 			);
 			assert.equal(exportedData.isKnownProjectId(expectedDefinition.displayName), false);
-			assert.equal(exportedData.getProjectDefinition("bewaretheguardbot"), undefined);
+			assert.equal(exportedData.getProjectDefinition("bewareofguardbot"), undefined);
+			assert.equal(Object.hasOwn(exportedData.PROJECT_IDS, "GAME_BEWARETHEGUARDBOT"), false);
+			assert.equal(exportedData.PROJECT_IDS.GAME_BEWARETHEGUARDBOT, undefined);
+			assert.equal(exportedData.isKnownProjectId("game-bewaretheguardbot"), false);
+			assert.equal(exportedData.getProjectDefinition("game-bewaretheguardbot"), undefined);
+			assert.equal(exportedData.PROJECT_DEFINITIONS_BY_ID["game-bewaretheguardbot"], undefined);
 		}
 	});
 
