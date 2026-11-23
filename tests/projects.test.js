@@ -20,6 +20,7 @@ const expectedProjectIds = [
 	"web-bigfootds-support",
 	"web-bigfootds-wiki",
 	"game-arborsculptura",
+	"game-bewaretheguardbot",
 	"game-fidgettoys",
 	"game-godmaker",
 	"game-ppdx",
@@ -52,6 +53,26 @@ describe("Project definition exports", () => {
 			projectData.PROJECT_DEFINITIONS.map((definition) => definition.id),
 			expectedProjectIds
 		);
+	});
+
+	test("Guard Bot is registered consistently through public exports and canonical-ID lookups", () => {
+		const expectedDefinition = {
+			id: "game-bewaretheguardbot",
+			displayName: "BEWARE OF GUARD BOT",
+			kind: "game"
+		};
+
+		for (const exportedData of [bdsSharedData, projectData]) {
+			assert.equal(exportedData.PROJECT_IDS.GAME_BEWARETHEGUARDBOT, expectedDefinition.id);
+			assert.equal(exportedData.isKnownProjectId(expectedDefinition.id), true);
+			assert.deepEqual(exportedData.getProjectDefinition(expectedDefinition.id), expectedDefinition);
+			assert.equal(
+				exportedData.getProjectDefinition(expectedDefinition.id),
+				exportedData.PROJECT_DEFINITIONS_BY_ID[expectedDefinition.id]
+			);
+			assert.equal(exportedData.isKnownProjectId(expectedDefinition.displayName), false);
+			assert.equal(exportedData.getProjectDefinition("bewaretheguardbot"), undefined);
+		}
 	});
 
 	test("project definitions stay minimal and globally unique", () => {

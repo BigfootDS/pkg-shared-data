@@ -31,6 +31,7 @@ export const PROJECT_IDS = {
 	ASSETS_DEFAULTASSETS: "assets-defaultassets",
 	ASSETS_FLAGS: "assets-flags",
 	GAME_ARBORSCULPTURA: "game-arborsculptura",
+	GAME_BEWARETHEGUARDBOT: "game-bewaretheguardbot",
 	GAME_FIDGETTOYS: "game-fidgettoys",
 	GAME_GODMAKER: "game-godmaker",
 	GAME_PPDX: "game-ppdx",
@@ -110,6 +111,11 @@ export const PROJECT_DEFINITIONS = [
 	},
 	{ id: PROJECT_IDS.WEB_BIGFOOTDS_WIKI, displayName: "web-bigfootds-wiki", kind: PROJECT_KINDS.DOCS },
 	{ id: PROJECT_IDS.GAME_ARBORSCULPTURA, displayName: "Arbor Sculptura", kind: PROJECT_KINDS.GAME },
+	{
+		id: PROJECT_IDS.GAME_BEWARETHEGUARDBOT,
+		displayName: "BEWARE OF GUARD BOT",
+		kind: PROJECT_KINDS.GAME
+	},
 	{ id: PROJECT_IDS.GAME_FIDGETTOYS, displayName: "Fidget Toys", kind: PROJECT_KINDS.GAME },
 	{ id: PROJECT_IDS.GAME_GODMAKER, displayName: "Godmaker", kind: PROJECT_KINDS.GAME },
 	{ id: PROJECT_IDS.GAME_PPDX, displayName: "Planet Protector Deluxe", kind: PROJECT_KINDS.GAME },
