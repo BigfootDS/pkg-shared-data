@@ -23,6 +23,7 @@ const expectedProjectIds = [
 	"game-bewareofguardbot",
 	"game-fidgettoys",
 	"game-godmaker",
+	"game-metalbeastvanguard",
 	"game-ppdx",
 	"game-thebestestbeehive",
 	"game-yumchoochoo",
@@ -77,6 +78,22 @@ describe("Project definition exports", () => {
 			assert.equal(exportedData.isKnownProjectId("game-bewaretheguardbot"), false);
 			assert.equal(exportedData.getProjectDefinition("game-bewaretheguardbot"), undefined);
 			assert.equal(exportedData.PROJECT_DEFINITIONS_BY_ID["game-bewaretheguardbot"], undefined);
+		}
+	});
+
+	test("Metal Beast Vanguard is available through public exports and canonical-ID lookups", () => {
+		const expectedDefinition = {
+			id: "game-metalbeastvanguard",
+			displayName: "Metal Beast Vanguard",
+			kind: "game"
+		};
+		for (const exportedData of [bdsSharedData, projectData]) {
+			assert.equal(exportedData.PROJECT_IDS.GAME_METALBEASTVANGUARD, expectedDefinition.id);
+			assert.equal(exportedData.isKnownProjectId(expectedDefinition.id), true);
+			assert.deepEqual(exportedData.getProjectDefinition(expectedDefinition.id), expectedDefinition);
+			assert.equal(exportedData.PROJECT_DEFINITIONS_BY_ID[expectedDefinition.id], exportedData.getProjectDefinition(expectedDefinition.id));
+			assert.equal(exportedData.isKnownProjectId(expectedDefinition.displayName), false);
+			assert.equal(exportedData.getProjectDefinition("metalbeastvanguard"), undefined);
 		}
 	});
 

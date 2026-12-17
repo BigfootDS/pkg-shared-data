@@ -58,7 +58,7 @@ if (isKnownProjectId("ms-auth")) {
 }
 ```
 
-The source registry includes `PROJECT_IDS.GAME_BEWAREOFGUARDBOT` (`game-bewareofguardbot`) with display name `BEWARE OF GUARD BOT` and kind `game`. A later package release is required before npm consumers receive this entry.
+The source registry includes `PROJECT_IDS.GAME_BEWAREOFGUARDBOT` (`game-bewareofguardbot`) with display name `BEWARE OF GUARD BOT` and kind `game`. The registry also includes `PROJECT_IDS.GAME_METALBEASTVANGUARD` (`game-metalbeastvanguard`) with display name `Metal Beast Vanguard` and kind `game`. A later package release is required before npm consumers receive these entries.
 
 Use the global error catalogue when a service needs stable public error metadata:
 
