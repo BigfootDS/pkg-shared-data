@@ -21,6 +21,7 @@ const expectedProjectIds = [
 	"web-bigfootds-wiki",
 	"game-arborsculptura",
 	"game-bewareofguardbot",
+	"game-bigfoottyping",
 	"game-fidgettoys",
 	"game-godmaker",
 	"game-metalbeastvanguard",
@@ -94,6 +95,22 @@ describe("Project definition exports", () => {
 			assert.equal(exportedData.PROJECT_DEFINITIONS_BY_ID[expectedDefinition.id], exportedData.getProjectDefinition(expectedDefinition.id));
 			assert.equal(exportedData.isKnownProjectId(expectedDefinition.displayName), false);
 			assert.equal(exportedData.getProjectDefinition("metalbeastvanguard"), undefined);
+		}
+	});
+
+	test("Bigfoot Goes Typing is available through public exports and canonical-ID lookups", () => {
+		const expectedDefinition = {
+			id: "game-bigfoottyping",
+			displayName: "Bigfoot Goes Typing",
+			kind: "game"
+		};
+		for (const exportedData of [bdsSharedData, projectData]) {
+			assert.equal(exportedData.PROJECT_IDS.GAME_BIGFOOTTYPING, expectedDefinition.id);
+			assert.equal(exportedData.isKnownProjectId(expectedDefinition.id), true);
+			assert.deepEqual(exportedData.getProjectDefinition(expectedDefinition.id), expectedDefinition);
+			assert.equal(exportedData.PROJECT_DEFINITIONS_BY_ID[expectedDefinition.id], exportedData.getProjectDefinition(expectedDefinition.id));
+			assert.equal(exportedData.isKnownProjectId(expectedDefinition.displayName), false);
+			assert.equal(exportedData.getProjectDefinition("bigfoottyping"), undefined);
 		}
 	});
 

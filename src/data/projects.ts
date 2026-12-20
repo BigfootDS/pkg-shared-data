@@ -32,6 +32,7 @@ export const PROJECT_IDS = {
 	ASSETS_FLAGS: "assets-flags",
 	GAME_ARBORSCULPTURA: "game-arborsculptura",
 	GAME_BEWAREOFGUARDBOT: "game-bewareofguardbot",
+	GAME_BIGFOOTTYPING: "game-bigfoottyping",
 	GAME_FIDGETTOYS: "game-fidgettoys",
 	GAME_GODMAKER: "game-godmaker",
 	GAME_METALBEASTVANGUARD: "game-metalbeastvanguard",
@@ -117,6 +118,7 @@ export const PROJECT_DEFINITIONS = [
 		displayName: "BEWARE OF GUARD BOT",
 		kind: PROJECT_KINDS.GAME
 	},
+	{ id: PROJECT_IDS.GAME_BIGFOOTTYPING, displayName: "Bigfoot Goes Typing", kind: PROJECT_KINDS.GAME },
 	{ id: PROJECT_IDS.GAME_FIDGETTOYS, displayName: "Fidget Toys", kind: PROJECT_KINDS.GAME },
 	{ id: PROJECT_IDS.GAME_GODMAKER, displayName: "Godmaker", kind: PROJECT_KINDS.GAME },
 	{ id: PROJECT_IDS.GAME_METALBEASTVANGUARD, displayName: "Metal Beast Vanguard", kind: PROJECT_KINDS.GAME },
